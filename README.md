@@ -70,22 +70,16 @@ I'm actively progressing on the path from **Data Analyst → Data Scientist → 
 
 <br/>
 
-## 🚀 Featured Projects
-
-> 📌 Pin your best repositories on your GitHub profile (Profile → Customize your pins) — GitHub will automatically display them as cards on your profile page above this README, and I'll add dedicated project cards with descriptions, tech stacks, and links here once repo names are provided.
-
-<br/>
-
 ## 📈 GitHub Analytics
 
 <div align="center">
 
-<img height="165" src="https://github-readme-stats.vercel.app/api?username=Usaidprogramz&show_icons=true&count_private=true&theme=transparent&title_color=0284c7&text_color=0c4a6e&icon_color=7dd3fc&border_color=7dd3fc&hide_border=false" />
-<img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Usaidprogramz&layout=compact&theme=transparent&title_color=0284c7&text_color=0c4a6e&border_color=7dd3fc&hide_border=false" />
+<img height="165" src="https://github-readme-stats.vercel.app/api?username=Usaidprogramz&show_icons=true&count_private=true&hide_border=true&bg_color=00000000&title_color=0284c7&text_color=0c4a6e&icon_color=7dd3fc" />
+<img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Usaidprogramz&layout=compact&hide_border=true&bg_color=00000000&title_color=0284c7&text_color=0c4a6e" />
 
 <img src="https://streak-stats.demolab.com/?user=Usaidprogramz&theme=default&hide_border=true&background=FFFFFF00&ring=7dd3fc&fire=0284c7&currStreakLabel=0284c7&sideLabels=0c4a6e&currStreakNum=0c4a6e&sideNums=0c4a6e&dates=0c4a6e" />
 
-<img src="https://github-readme-activity-graph.vercel.app/graph?username=Usaidprogramz&theme=minimal&color=0284c7&line=7dd3fc&point=0c4a6e&area=true&hide_border=true&bg_color=FFFFFF00" />
+<img src="https://github-readme-activity-graph.vercel.app/graph?username=Usaidprogramz&color=0284c7&line=7dd3fc&point=0c4a6e&area=true&area_color=7dd3fc&hide_border=true&bg_color=00000000" />
 
 </div>
 
@@ -93,7 +87,7 @@ I'm actively progressing on the path from **Data Analyst → Data Scientist → 
 <summary>🏆 GitHub Trophies</summary>
 <br/>
 <div align="center">
-<img src="https://github-profile-trophy.vercel.app/?username=Usaidprogramz&theme=onedark&no-frame=true&column=7&margin-w=8&margin-h=8" />
+<img src="https://github-profile-trophy.vercel.app/?username=Usaidprogramz&theme=onedark&no-frame=true&column=7" />
 </div>
 </details>
 
