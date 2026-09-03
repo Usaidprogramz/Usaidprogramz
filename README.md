@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0284c7,100:7dd3fc&height=220&section=header&text=Muhammad%20Usaid&fontSize=42&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=Data%20Analyst%20%7C%20Computer%20Science%20Student%20%7C%20Aspiring%20Data%20Scientist%20%26%20ML%20Engineer&descAlignY=58&descSize=18" width="100%"/>
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0284c7,100:7dd3fc&height=220&section=header&text=Muhammad%20Usaid&fontSize=42&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=Data%20Analyst%20%7C%20Computer%20Science%20Student%20%7C%20Aspiring%20Data%20Scientist%20and%20ML%20Engineer&descAlignY=58&descSize=18" width="100%"/>
 
 <a href="https://github.com/Usaidprogramz">
   <img src="https://readme-typing-svg.demolab.com/?lines=Data+Analyst;Python+%26+SQL;Data+Science;Machine+Learning;Data+Visualization;Turning+Data+Into+Insights&font=Fira+Code&center=true&width=600&height=45&color=7dd3fc&vCenter=true&size=24" alt="Typing SVG" />
