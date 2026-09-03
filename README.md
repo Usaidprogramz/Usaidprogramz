@@ -72,18 +72,7 @@ I'm actively progressing on the path from **Data Analyst → Data Scientist → 
 
 ## 🚀 Featured Projects
 
-> 📌 Pinned repositories are shown below via GitHub's live pinned-repo cards, pulled directly from **[@Usaidprogramz](https://github.com/Usaidprogramz)**'s actual GitHub profile.
->
-> *To feature specific projects with descriptions, links, and tech stacks, pin them on your GitHub profile (Profile → Customize your pins) — they'll automatically render here.*
-
-<div align="center">
-<a href="https://github.com/Usaidprogramz">
-  <img src="https://github-readme-stats.vercel.app/api/pin/?username=Usaidprogramz&repo=REPLACE_WITH_REPO_1&theme=transparent&title_color=0284c7&text_color=0c4a6e&icon_color=7dd3fc&border_color=7dd3fc" />
-</a>
-<a href="https://github.com/Usaidprogramz">
-  <img src="https://github-readme-stats.vercel.app/api/pin/?username=Usaidprogramz&repo=REPLACE_WITH_REPO_2&theme=transparent&title_color=0284c7&text_color=0c4a6e&icon_color=7dd3fc&border_color=7dd3fc" />
-</a>
-</div>
+> 📌 Pin your best repositories on your GitHub profile (Profile → Customize your pins) — GitHub will automatically display them as cards on your profile page above this README, and I'll add dedicated project cards with descriptions, tech stacks, and links here once repo names are provided.
 
 <br/>
 
