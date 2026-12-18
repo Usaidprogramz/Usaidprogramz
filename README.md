@@ -1,147 +1,33 @@
-<div align="center">
+# Muhammad Usaid
 
-# 👋 Hi, I'm Muhammad Usaid
+**Junior data analyst · Computer science student**
 
-### 📊 Data Analyst | 💻 Computer Science Student | 🚀 Aspiring Data Scientist & ML Engineer
+I use Python and SQL to clean data, check assumptions, and turn results into charts and reports. My current focus is data analytics; I’m building my machine learning skills through projects I can explain and reproduce.
 
-<p>
-  Turning raw data into meaningful insights with Python, SQL, and data visualization.
-</p>
+[Portfolio](https://usaidprogramz.github.io/usaidkhan.github.io/) · [Email](mailto:usaidmuhammaad@gmail.com)
 
-<p>
-  <a href="https://github.com/Usaidprogramz">
-    <img src="https://img.shields.io/badge/GitHub-Usaidprogramz-7dd3fc?style=for-the-badge&logo=github&logoColor=0c4a6e" alt="GitHub"/>
-  </a>
-  <a href="https://usaidprogramz.github.io/usaidkhan.github.io/">
-    <img src="https://img.shields.io/badge/Portfolio-7dd3fc?style=for-the-badge&logo=googlechrome&logoColor=0c4a6e" alt="Portfolio"/>
-  </a>
-  <a href="mailto:usaidmuhammaad@gmail.com">
-    <img src="https://img.shields.io/badge/Email-7dd3fc?style=for-the-badge&logo=gmail&logoColor=0c4a6e" alt="Email"/>
-  </a>
-</p>
+## Selected projects
 
-<p>
-  <img src="https://komarev.com/ghpvc/?username=Usaidprogramz&label=Profile%20Views&color=7dd3fc&style=flat" alt="Profile Views"/>
-  <img src="https://img.shields.io/github/followers/Usaidprogramz?label=Followers&style=flat&color=7dd3fc" alt="Followers"/>
-</p>
+### [Customer Segmentation](https://github.com/Usaidprogramz/DecodeLabs-Internship/tree/main/DecodeLabs_Project_3_Customer_Segmentation)
+My first clustering pass mostly separated 11 repeat buyers from everyone else. I revised the features and found two groups with different spending patterns. Coupon use was similar in both groups, so the results don't show who buys because of discounts.  
+`Python` · `pandas` · `scikit-learn`
 
-</div>
+### [Retail Data Cleaning & Feature Engineering](https://github.com/Usaidprogramz/DecodeLabs-Internship/tree/main/DecodeLabs_Project_1_Advanced_EDA_Feature_Engineering)
+Built a reproducible pipeline for 1,200 retail orders. It handles missing values and outliers, adds seven features, and checks the output against an expected schema.  
+`Python` · `pandas` · `NumPy`
 
----
+### [FitVision-AI](https://github.com/Usaidprogramz/FitVision-AI)
+My team's final-year project is a webcam prototype that estimates 2D joint angles to count curls, push-ups, and squats. Automated checks cover the counting logic; live webcam evaluation is still pending.  
+`Python` · `OpenCV` · `MediaPipe`
 
-## 👨‍💻 About Me
+### [Linear Regression from Scratch](https://github.com/Usaidprogramz/Data-Science-Projects/tree/main/NumPy%20Linear%20Regression%20project)
+Implemented feature scaling and gradient descent in NumPy, then evaluated predictions with MAE, RMSE, and R². No machine learning framework required.  
+`Python` · `NumPy`
 
-Hi, I'm **Muhammad Usaid**, a **Data Analyst** and **Computer Science student** passionate about working with data and solving real-world problems through technology.
+## Tools I use
 
-My current focus is on analyzing data, discovering patterns, creating meaningful visualizations, and developing practical projects using Python and SQL.
+**Analysis:** Python, SQL, pandas, NumPy  
+**Reporting:** Power BI, Matplotlib, Seaborn  
+**Modeling and development:** scikit-learn, Jupyter, Git
 
-### 🎯 What I Do
-
-- 📊 Data Analysis & Interpretation
-- 🐍 Python for Data Analysis
-- 🗃️ SQL & Data Querying
-- 🧹 Data Cleaning & Preprocessing
-- 🔍 Exploratory Data Analysis (EDA)
-- 📈 Data Visualization
-- 📊 Power BI & Reporting
-- 🔢 Working with Pandas & NumPy
-- 🤖 Building my foundation in Machine Learning
-
-### 🚀 Career Direction
-
-I'm working toward progressing through:
-
-**Data Analyst → Data Scientist → Machine Learning Engineer**
-
-My goal is to combine strong analytical skills with statistics, machine learning, and practical problem-solving.
-
----
-
-## 🧠 Tech Stack
-
-### 🐍 Programming & Query Languages
-
-<p>
-  <img src="https://skillicons.dev/icons?i=python,mysql&theme=dark" alt="Python SQL"/>
-</p>
-
-### 📊 Data Analysis
-
-<p>
-  <img src="https://img.shields.io/badge/Pandas-7dd3fc?style=for-the-badge&logo=pandas&logoColor=0c4a6e" alt="Pandas"/>
-  <img src="https://img.shields.io/badge/NumPy-7dd3fc?style=for-the-badge&logo=numpy&logoColor=0c4a6e" alt="NumPy"/>
-  <img src="https://img.shields.io/badge/SQL-7dd3fc?style=for-the-badge&logo=mysql&logoColor=0c4a6e" alt="SQL"/>
-  <img src="https://img.shields.io/badge/Power%20BI-7dd3fc?style=for-the-badge&logo=powerbi&logoColor=0c4a6e" alt="Power BI"/>
-</p>
-
-### 📈 Data Visualization
-
-<p>
-  <img src="https://img.shields.io/badge/Matplotlib-7dd3fc?style=for-the-badge&logo=python&logoColor=0c4a6e" alt="Matplotlib"/>
-  <img src="https://img.shields.io/badge/Seaborn-7dd3fc?style=for-the-badge&logo=python&logoColor=0c4a6e" alt="Seaborn"/>
-</p>
-
-### 🛠️ Development Tools
-
-<p>
-  <img src="https://skillicons.dev/icons?i=git,github,vscode,jupyter&theme=dark" alt="Development Tools"/>
-</p>
-
----
-
-## 🚀 Featured Project
-
-### 📐 Pure NumPy Linear Regression & Data Matrix Engine
-
-A Linear Regression project implemented **from scratch using NumPy**, without relying on Scikit-learn or other machine-learning frameworks.
-
-The project focuses on understanding the mathematical foundations behind machine learning and includes:
-
-- Matrix-based computation
-- Feature scaling
-- Gradient descent
-- Linear Regression
-- Mean Absolute Error (MAE)
-- Root Mean Squared Error (RMSE)
-- R² evaluation
-
-**Technologies:**
-
-`Python` `NumPy` `Linear Regression` `Statistics` `Machine Learning`
-
-<p>
-  <a href="https://github.com/Usaidprogramz/Data-Science-Projects">
-    <img src="https://img.shields.io/badge/View%20Project-7dd3fc?style=for-the-badge&logo=github&logoColor=0c4a6e" alt="View Project"/>
-  </a>
-</p>
-
----
-
-## 📚 Data Science Journey
-
-I'm building my skills progressively through practical projects.
-
-```text
-Data Analytics
-     │
-     ├── Python
-     ├── Pandas
-     ├── NumPy
-     ├── SQL
-     └── Data Visualization
-            │
-            ▼
-      Data Science
-            │
-            ├── Statistics
-            ├── EDA
-            ├── Feature Engineering
-            └── Data Preparation
-                    │
-                    ▼
-          Machine Learning
-                    │
-                    ├── Regression
-                    ├── Classification
-                    ├── Model Evaluation
-                    └── Predictive Modeling
+I’m open to junior data analyst roles and internships.
