@@ -1,0 +1,31 @@
+name: LinkedIn identity check
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/linkedin-identity-check.yml']
+permissions: {}
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check secret presence
+        env:
+          TOKEN: ${{ secrets.LINKEDIN_ACCESS_TOKEN }}
+        run: test -n "$TOKEN"
+      - name: Verify LinkedIn userinfo and Muhammad Usaid member name
+        env:
+          TOKEN: ${{ secrets.LINKEDIN_ACCESS_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import http.client, json, os, re
+          conn = http.client.HTTPSConnection('api.linkedin.com', timeout=25)
+          conn.request('GET','/v2/userinfo',headers={'Authorization':'Bearer '+os.environ['TOKEN']})
+          response = conn.getresponse()
+          if response.status != 200:
+              raise SystemExit('LinkedIn HTTP '+str(response.status))
+          data = json.load(response)
+          if ' '.join(data.get('name','').split()).casefold() != 'muhammad usaid' or not re.fullmatch(r'[\w-]+',data.get('sub','')):
+              raise SystemExit('Unexpected member identity')
+          print('Identity check passed')
+          PY
