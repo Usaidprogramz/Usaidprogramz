@@ -30,7 +30,9 @@ I removed the features that gave purchase frequency so much weight and reran K-m
 
 ## GitHub activity
 
-<a href="https://github.com/Usaidprogramz?tab=overview"><img src="./assets/activity.svg" width="100%" alt="GitHub contribution calendar for the past year with total contributions, active days, longest streak and busiest day"></a>
+<a href="https://github.com/Usaidprogramz?tab=overview"><img src="./assets/activity.svg" width="100%" alt="Animated snake tracing active days on the GitHub contribution calendar for the past year with total contributions, active days, longest streak and busiest day"></a>
+
+<a href="https://github.com/Usaidprogramz?tab=repositories"><img src="./assets/languages.svg" width="100%" alt="Most used languages by bytes in my public repositories, excluding forks"></a>
 
 ## Tools I use
 

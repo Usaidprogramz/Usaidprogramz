@@ -1,4 +1,4 @@
-name: Refresh public contribution chart
+name: Refresh public contribution and language charts
 on:
   schedule:
     - cron: '17 20 * * 0'
@@ -12,9 +12,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 scripts/activity.py
-      - name: Publish chart if changed
+      - run: python3 scripts/languages.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Publish charts if changed
         run: |
-          git add assets/activity.svg
+          git add assets/activity.svg assets/languages.svg
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
