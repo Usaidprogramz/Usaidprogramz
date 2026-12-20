@@ -2,7 +2,7 @@
 <style>text{font-family:DejaVu Sans,Arial,sans-serif;fill:#c1d4e0}.num{font-weight:700;fill:#78f6ee;font-size:48px}
 </style>
 <rect width="1200" height="435" fill="#09131d" rx="22"/>
-<text x="42" y="72" font-size="48" class="num">229</text>
+<text x="42" y="72" font-size="48" class="num">239</text>
 <text x="42" y="105" font-size="20" >Contributions</text>
 <text x="335" y="72" font-size="48" class="num">47</text>
 <text x="335" y="105" font-size="20" >Active days</text>
@@ -394,7 +394,7 @@
 <rect x="1116" y="280" width="16" height="17" rx="4" fill="#90fff0" class="meal" style="animation-delay:14160ms"/>
 <rect x="1116" y="301" width="16" height="17" rx="4" fill="#218f9a" class="meal" style="animation-delay:14040ms"/>
 <rect x="1116" y="322" width="16" height="17" rx="4" fill="#245c70" class="meal" style="animation-delay:13920ms"/>
-<rect x="1136" y="196" width="16" height="17" rx="4" fill="#245c70" class="meal" style="animation-delay:14760ms"/>
+<rect x="1136" y="196" width="16" height="17" rx="4" fill="#90fff0" class="meal" style="animation-delay:14760ms"/>
 <style>@media(prefers-reduced-motion:no-preference){.snake{animation-name:travel,show}@keyframes show{0%,84.25%,100%{opacity:0}2%,82.25%{opacity:1}}}</style>
 <g class="snake" style="animation-delay:960ms"><rect x="-3.8" y="-3.8" width="7.6" height="7.6" rx="5" fill="#bf81ff" stroke="#09131d" stroke-width="1.5"/>
 </g>
