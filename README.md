@@ -1,33 +1,37 @@
-# Muhammad Usaid
+<a href="https://usaidprogramz.github.io/usaidkhan.github.io/"><img src="./assets/usaid.svg" width="100%" alt="Muhammad Usaid · Junior Data Analyst"></a>
 
-**Junior data analyst · Computer science student**
+<p align="center">
+  <a href="https://usaidprogramz.github.io/usaidkhan.github.io/"><strong>Portfolio</strong></a> &nbsp; · &nbsp;
+  <a href="https://usaidprogramz.github.io/usaidkhan.github.io/Muhammad_Usaid_CV.pdf"><strong>Résumé (PDF)</strong></a> &nbsp; · &nbsp;
+  <a href="https://www.linkedin.com/in/muhammad-usaid-analyst/"><strong>LinkedIn</strong></a> &nbsp; · &nbsp;
+  <a href="mailto:usaidmuhammaad@gmail.com"><strong>Email</strong></a>
+</p>
 
-I use Python and SQL to clean data, check assumptions, and turn results into charts and reports. My current focus is data analytics; I’m building my machine learning skills through projects I can explain and reproduce.
+I'm a final-year computer science student at the **University of Swabi, Pakistan**. I build sales and inventory reports with SQL and Power BI, and use Python to investigate the patterns behind the numbers.
 
-[Portfolio](https://usaidprogramz.github.io/usaidkhan.github.io/) · [Email](mailto:usaidmuhammaad@gmail.com)
+**Open to junior data analyst roles and internships.**
 
-## Selected projects
+## What 11 repeat buyers taught me
 
-### [Customer Segmentation](https://github.com/Usaidprogramz/DecodeLabs-Internship/tree/main/DecodeLabs_Project_3_Customer_Segmentation)
-My first clustering pass mostly separated 11 repeat buyers from everyone else. I revised the features and found two groups with different spending patterns. Coupon use was similar in both groups, so the results don't show who buys because of discounts.  
-`Python` · `pandas` · `scikit-learn`
+In my [customer segmentation project](https://github.com/Usaidprogramz/DecodeLabs-Internship/tree/main/DecodeLabs_Project_3_Customer_Segmentation), I wanted to understand how **1,189 customers** spent their money. My first clustering model mostly separated 11 repeat buyers from everyone else.
 
-### [Retail Data Cleaning & Feature Engineering](https://github.com/Usaidprogramz/DecodeLabs-Internship/tree/main/DecodeLabs_Project_1_Advanced_EDA_Feature_Engineering)
-Built a reproducible pipeline for 1,200 retail orders. It handles missing values and outliers, adds seven features, and checks the output against an expected schema.  
-`Python` · `pandas` · `NumPy`
+I removed the features that gave purchase frequency so much weight and reran K-means. Two spending profiles emerged, with **441 higher-spend** and **748 lower-spend** customers.
 
-### [FitVision-AI](https://github.com/Usaidprogramz/FitVision-AI)
-My team's final-year project is a webcam prototype that estimates 2D joint angles to count curls, push-ups, and squats. Automated checks cover the counting logic; live webcam evaluation is still pending.  
-`Python` · `OpenCV` · `MediaPipe`
+> Would I use these groups to target discounts? Coupon use was similar in both groups. I'd want to test whether offering a coupon actually changes purchasing behavior before recommending a campaign.
 
-### [Linear Regression from Scratch](https://github.com/Usaidprogramz/Data-Science-Projects/tree/main/NumPy%20Linear%20Regression%20project)
-Implemented feature scaling and gradient descent in NumPy, then evaluated predictions with MAE, RMSE, and R². No machine learning framework required.  
-`Python` · `NumPy`
+## More projects
+
+| Project | What I built and tested |
+| --- | --- |
+| [Retail data preparation](https://github.com/Usaidprogramz/DecodeLabs-Internship/tree/main/DecodeLabs_Project_1_Advanced_EDA_Feature_Engineering) | Cleaned 1,200 orders in pandas, created seven features and checked the output against an expected schema. |
+| [Fraud detection](https://github.com/Usaidprogramz/DecodeLabs-Internship/tree/main/DecodeLabs_Project2_Fraud_Detection) | Compared precision and recall for logistic regression and random forest. Returns and cancellations served as proxy labels, so the evaluation cannot establish whether an order was fraudulent. |
+| [Linear regression from scratch](https://github.com/Usaidprogramz/Data-Science-Projects/tree/main/NumPy%20Linear%20Regression%20project) | Implemented gradient descent in NumPy. On synthetic test data, the model reached an R² of 0.9861 and a mean absolute error of 4.26. |
+| [FitVision-AI](https://github.com/Usaidprogramz/FitVision-AI) | Our final-year team uses joint angles to count curls, push-ups and squats. Automated tests cover the counting logic. Live webcam evaluation is still pending. |
 
 ## Tools I use
 
-**Analysis:** Python, SQL, pandas, NumPy  
-**Reporting:** Power BI, Matplotlib, Seaborn  
-**Modeling and development:** scikit-learn, Jupyter, Git
+**Data preparation** · SQL, MySQL, Python, pandas, NumPy  
+**Reporting** · Power BI, DAX, Excel, Matplotlib, Seaborn  
+**Modeling and development** · scikit-learn, OpenCV, MediaPipe, Jupyter, Git
 
-I’m open to junior data analyst roles and internships.
+[Explore all nine portfolio entries →](https://usaidprogramz.github.io/usaidkhan.github.io/#work)
