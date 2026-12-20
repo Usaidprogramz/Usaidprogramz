@@ -1,0 +1,35 @@
+name: LinkedIn project posts
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Action (activate skips all existing projects)
+        type: choice
+        options: [preview, activate, pause]
+        default: preview
+  push:
+    branches: [main]
+    paths: ['scripts/linkedin.py', 'scripts/test_linkedin.py', '.github/workflows/linkedin.yml']
+  schedule:
+    - cron: '26,56 * * * *'
+permissions:
+  contents: write
+concurrency:
+  group: linkedin-projects
+  cancel-in-progress: false
+jobs:
+  posts:
+    if: github.ref == 'refs/heads/main' && github.repository == 'Usaidprogramz/Usaidprogramz'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: python3 scripts/test_linkedin.py
+      - name: Check account and projects
+        env:
+          MODE: ${{ github.event_name == 'schedule' && 'scheduled' || inputs.mode || 'preview' }}
+          GH_TOKEN: ${{ github.token }}
+          LINKEDIN_ACCESS_TOKEN: ${{ github.event_name != 'push' && secrets.LINKEDIN_ACCESS_TOKEN || '' }}
+        run: python3 scripts/linkedin.py
