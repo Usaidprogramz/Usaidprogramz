@@ -28,6 +28,17 @@ I removed the features that gave purchase frequency so much weight and reran K-m
 | [Linear regression from scratch](https://github.com/Usaidprogramz/Data-Science-Projects/tree/main/NumPy%20Linear%20Regression%20project) | Implemented gradient descent in NumPy. On synthetic test data, the model reached an R² of 0.9861 and a mean absolute error of 4.26. |
 | [FitVision-AI](https://github.com/Usaidprogramz/FitVision-AI) | Our final-year team uses joint angles to count curls, push-ups and squats. Automated tests cover the counting logic. Live webcam evaluation is still pending. |
 
+<!-- projects:start -->
+
+## Project directory
+
+| Project | Overview |
+| --- | --- |
+| [Parking Manager](https://github.com/Usaidprogramz/my_projects/tree/master/Car%20Praking) | C++ parking records and fee calculations for cars, bikes and buses. |
+| [Management Suite](https://github.com/Usaidprogramz/my_projects/tree/master/OOPS_PROJECT) | C++ console tools for student grades, bank accounts and library loans. |
+
+<!-- projects:end -->
+
 ## GitHub activity
 
 <a href="https://github.com/Usaidprogramz?tab=overview"><img src="./assets/activity.svg" width="100%" alt="Animated snake tracing active days on the GitHub contribution calendar for the past year with total contributions, active days, longest streak and busiest day"></a>
@@ -40,4 +51,4 @@ I removed the features that gave purchase frequency so much weight and reran K-m
 **Reporting** · Power BI, DAX, Excel, Matplotlib, Seaborn  
 **Modeling and development** · scikit-learn, OpenCV, MediaPipe, Jupyter, Git
 
-[Explore all nine portfolio entries →](https://usaidprogramz.github.io/usaidkhan.github.io/#work)
+[Explore the full portfolio →](https://usaidprogramz.github.io/usaidkhan.github.io/#work)

@@ -1,0 +1,35 @@
+name: Sync public projects
+on:
+  schedule:
+    - cron: '13,43 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - scripts/projects.py
+      - scripts/languages.py
+      - .github/workflows/projects.yml
+permissions:
+  contents: write
+concurrency:
+  group: profile-projects
+  cancel-in-progress: false
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Discover public projects
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/projects.py
+      - name: Publish only when the directory changes
+        run: |
+          git add README.md
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Sync public projects in profile README"
+          git push origin HEAD:main
