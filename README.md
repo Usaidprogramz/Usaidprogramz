@@ -28,6 +28,10 @@ I removed the features that gave purchase frequency so much weight and reran K-m
 | [Linear regression from scratch](https://github.com/Usaidprogramz/Data-Science-Projects/tree/main/NumPy%20Linear%20Regression%20project) | Implemented gradient descent in NumPy. On synthetic test data, the model reached an R² of 0.9861 and a mean absolute error of 4.26. |
 | [FitVision-AI](https://github.com/Usaidprogramz/FitVision-AI) | Our final-year team uses joint angles to count curls, push-ups and squats. Automated tests cover the counting logic. Live webcam evaluation is still pending. |
 
+## GitHub activity
+
+<a href="https://github.com/Usaidprogramz?tab=overview"><img src="./assets/activity.svg" width="100%" alt="GitHub contribution calendar for the past year with total contributions, active days, longest streak and busiest day"></a>
+
 ## Tools I use
 
 **Data preparation** · SQL, MySQL, Python, pandas, NumPy  

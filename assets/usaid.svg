@@ -1,5 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="332" viewBox="0 0 1200 332" role="img" aria-label="Muhammad Usaid, Junior Data Analyst">
-<defs>
+<style>
+@media (prefers-reduced-motion:no-preference){
+polyline[stroke-dasharray]{animation:flow 3s linear infinite}
+polyline:nth-child(3n){animation:float 6s ease-in-out infinite}
+@keyframes flow{to{stroke-dashoffset:-32}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+}
+</style><defs>
 <linearGradient id="ice"><stop stop-color="#92fff0"/><stop offset="1" stop-color="#809bff"/></linearGradient>
 <linearGradient id="bg"><stop stop-color="#060a0e"/><stop offset="1" stop-color="#102a38"/></linearGradient>
 <pattern id="grid" width="38" height="38" patternUnits="userSpaceOnUse"><path d="M38 0H0V38" fill="none" stroke="#83fdf7" opacity=".07"/></pattern>
