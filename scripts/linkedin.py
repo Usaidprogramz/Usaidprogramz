@@ -127,33 +127,73 @@ def draft(item):
         code='\n'.join(''.join(cell['source']) for cell in json.loads(code)['cells'] if cell['cell_type']=='code')
     if len(code.strip())<300 or len(code.splitlines())<8:
         return
-    lang={'py':'Python','ipynb':'Jupyter Notebook','js':'JavaScript','ts':'TypeScript','sql':'SQL','cpp':'C++'}.get(ext,ext.upper())
-    detail=f'I used {lang} for the implementation.'
-    for pattern,fact in [(r'\btrain_test_split\(', 'I used a train/test split to separate training examples from evaluation data.'),(r'\bpd\.read_csv\(', 'I used pandas to load CSV data into a DataFrame.'),(r'\bGridSearchCV\(', 'I used GridSearchCV to compare model settings with cross-validation.')]:
-        if re.search(pattern,code):
-            detail=fact
-            break
-    tag={'py':'#Python','ipynb':'#DataScience','sql':'#SQL','js':'#JavaScript','ts':'#TypeScript'}.get(ext,'#SoftwareDevelopment')
-    question = 'Which edge case would you test first, and what would you expect the project to do?'
-    if 'train/test' in detail:
-        question = 'How would you split the data if the next batch came from a different time period?'
-    elif 'CSV data' in detail:
-        question = 'Which checks would you run first if the next CSV arrived with missing columns or inconsistent dates?'
-    elif 'GridSearchCV' in detail:
-        question = 'How would you decide whether a small improvement in validation scores was worth the extra training time?'
-    return (f'{purpose}\n\nI’ve shared {title} on GitHub. {detail} The README and source are available together so you can compare the project description with the implementation.\n\n'
-            f'I’d especially appreciate feedback from people who have worked on similar problems. {question}\n\n'
-            f'{url}\n\n{tag} #BuildInPublic'),digest(code.strip())
+    def asset(name, limit):
+        f=next((x for x in files if x['path']==prefix+name and x['size']<=limit),None)
+        if f:
+            return base64.b64decode(get(root+'/git/blobs/'+f['sha'])['content'])
+    picture=asset('linkedin.png',5000000)
+    raw=asset('linkedin.json',8000)
+    if not picture or not raw:
+        report('Waiting for linkedin.png and linkedin.json for '+url)
+        return
+    caption,alt=validate_media(picture,json.loads(raw),title,url)
+    return caption,digest(code.strip()),picture,alt
 
-def publish(state,key,subject,text,fingerprint):
-    payload={'author':'urn:li:person:'+subject,'lifecycleState':'PUBLISHED',
-        'specificContent':{'com.linkedin.ugc.ShareContent':{'shareCommentary':{'text':text},'shareMediaCategory':'NONE'}},
+def validate_media(image,meta,title,url):
+    import struct
+    if image[:16]!=b'\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR' or not image.endswith(b'IEND\xaeB\x60\x82'):
+        raise ValueError('Invalid PNG')
+    w,h=struct.unpack('>II',image[16:24])
+    if not 900<=min(w,h)<=max(w,h)<=2400 or not .78<=w/h<=1.25:
+        raise ValueError('Invalid image dimensions')
+    body,alt,tags=meta['body'],meta['alt'],meta['hashtags']
+    if not (80<=len(body.split())<=150 and title in body and len(body)<2200 and 20<=len(alt)<=220):
+        raise ValueError('Invalid caption or alt text')
+    if re.search(r'https?[:/]|www\.|@|[<>#]|(?:token|password|secret|api.key)\s*[:=]|[A-Za-z0-9_-]{45}',body+' '+alt,re.I):
+        raise ValueError('Unsafe caption')
+    if not 2<=len(tags)<=3 or len(set(tags))!=len(tags) or not all(re.fullmatch(r'#[A-Za-z][A-Za-z0-9]{1,32}',t) for t in tags):
+        raise ValueError('Invalid hashtags')
+    return body.strip()+'\n\n'+url+'\n\n'+' '.join(tags),alt
+
+def upload(author,image):
+    from urllib.parse import urlsplit
+    token=os.environ['LINKEDIN_ACCESS_TOKEN']
+    auth={'Authorization':'Bearer '+token}
+    reg={'registerUploadRequest':{'owner':author,'recipes':['urn:li:digitalmediaRecipe:feedshare-image'],
+        'serviceRelationships':[{'relationshipType':'OWNER','identifier':'urn:li:userGeneratedContent'}],
+        'supportedUploadMechanism':['SYNCHRONOUS_UPLOAD']}}
+    opener=build_opener(NoRedirect)
+    req=Request('https://api.linkedin.com/v2/assets?action=registerUpload',data=json.dumps(reg).encode(),
+        headers={**auth,'Content-Type':'application/json','X-Restli-Protocol-Version':'2.0.0'})
+    with opener.open(req,timeout=40) as response:
+        value=json.load(response)['value']
+    url=value['uploadMechanism']['com.linkedin.digitalmedia.uploading.MediaUploadHttpRequest']['uploadUrl']
+    parts=urlsplit(url)
+    if parts.scheme!='https' or not (parts.hostname or '').endswith('.linkedin.com') or parts.username or not value['asset'].startswith('urn:li:digitalmediaAsset:'):
+        raise ValueError('Unexpected LinkedIn upload destination')
+    req=Request(url,data=image,method='PUT',headers={**auth,'Content-Type':'image/png'})
+    with opener.open(req,timeout=60) as response:
+        if response.status not in (200,201):
+            raise RuntimeError('Image upload unconfirmed')
+    return value['asset']
+
+def publish(state,key,subject,text,fingerprint,image,alt):
+    author='urn:li:person:'+subject
+    asset=upload(author,image)
+    media={'status':'READY','media':asset,'description':{'text':alt}}
+    payload={'author':author,'lifecycleState':'PUBLISHED',
+        'specificContent':{'com.linkedin.ugc.ShareContent':{'shareCommentary':{'text':text},'shareMediaCategory':'IMAGE','media':[media]}},
         'visibility':{'com.linkedin.ugc.MemberNetworkVisibility':'PUBLIC'}}
+    state.setdefault('image_posts',{})[key]={'png_sha256':hashlib.sha256(image).hexdigest(),'asset':asset}
+    report('Image uploaded for '+key)
     # Persist a reservation before POST. Never retry an uncertain submission.
     state['projects'][key]='reserved'
     state['sources'].append(fingerprint)
     save(state)
     identifier=linkedin(payload)
+    if not re.fullmatch(r'urn:li:(share|ugcPost):[0-9]+',identifier):
+        raise RuntimeError('Unconfirmed post ID. Reservation retained.')
+    state['image_posts'][key]['urn']=identifier
     state['projects'][key]='published'
     save(state)
     report('LinkedIn accepted the post.' + (' https://www.linkedin.com/feed/update/'+identifier+'/' if re.fullmatch(r'urn:li:(share|ugcPost):[0-9]+',identifier) else ''))
