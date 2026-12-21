@@ -10,6 +10,10 @@ on:
   push:
     branches: [main]
     paths: ['scripts/linkedin.py', 'scripts/test_linkedin.py', '.github/workflows/linkedin.yml']
+  workflow_run:
+    workflows: ['Sync public projects']
+    types: [completed]
+    branches: [main]
   schedule:
     - cron: '26,56 * * * *'
 permissions:
@@ -19,7 +23,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   posts:
-    if: github.ref == 'refs/heads/main' && github.repository == 'Usaidprogramz/Usaidprogramz'
+    if: (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success') && github.ref == 'refs/heads/main' && github.repository == 'Usaidprogramz/Usaidprogramz'
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
@@ -29,7 +33,7 @@ jobs:
       - run: python3 scripts/test_linkedin.py
       - name: Check account and projects
         env:
-          MODE: ${{ github.event_name == 'schedule' && 'scheduled' || inputs.mode || 'preview' }}
+          MODE: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_run') && 'scheduled' || inputs.mode || 'preview' }}
           GH_TOKEN: ${{ github.token }}
           LINKEDIN_ACCESS_TOKEN: ${{ github.event_name != 'push' && secrets.LINKEDIN_ACCESS_TOKEN || '' }}
         run: python3 scripts/linkedin.py

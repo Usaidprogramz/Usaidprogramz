@@ -2,6 +2,9 @@ name: Refresh public contribution and language charts
 on:
   schedule:
     - cron: '17 20 * * 0'
+  push:
+    branches: [main]
+    paths: ['scripts/activity.py', 'scripts/languages.py', '.github/workflows/activity.yml']
   workflow_dispatch:
 permissions:
   contents: write
@@ -22,4 +25,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Refresh public contribution chart"
-          git push
+          git pull --rebase origin main
+          git push origin HEAD:main

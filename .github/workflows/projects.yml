@@ -1,7 +1,7 @@
 name: Sync public projects
 on:
   schedule:
-    - cron: '13,43 * * * *'
+    - cron: '7,22,37,52 * * * *'
   workflow_dispatch:
   push:
     branches: [main]
@@ -21,6 +21,8 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - name: Discover public projects
         env:
           GH_TOKEN: ${{ github.token }}
