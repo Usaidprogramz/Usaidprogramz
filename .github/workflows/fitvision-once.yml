@@ -1,0 +1,96 @@
+name: FitVision image replacement
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/fitvision-once.yml']
+permissions:
+  contents: write
+concurrency:
+  group: linkedin-projects
+  cancel-in-progress: false
+jobs:
+  replace:
+    if: github.repository == 'Usaidprogramz/Usaidprogramz' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Publish approved artwork and retire two identified project shares
+        env:
+          LINKEDIN_ACCESS_TOKEN: ${{ secrets.LINKEDIN_ACCESS_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+          PYTHONPATH: scripts
+        shell: python
+        run: |
+          from linkedin import *
+          from urllib.parse import urlsplit
+          from datetime import datetime, timezone
+          state=json.loads(STATE.read_text())
+          key='fitvision_dec21'
+          if key in state or datetime.now(timezone.utc).date().isoformat()!='2026-12-21':
+              raise SystemExit('Already attempted or expired')
+          person=member()
+          if not state['enabled'] or digest(person)!=state['member'] or state['member']!='ccaa15e7e26b4f1fb8b0611d902eef7d531ccf498f735dea82f496635fb9723e':
+              raise SystemExit('Unexpected account')
+          ids=['7540797067909083136','7540795007902007296']
+          for folder in ['retail demand forecasting','digit review classifier']:
+              if state['projects'].get(digest('1333384371/'+folder))!='published':
+                  raise SystemExit('Missing project record')
+          author='urn:li:person:'+person
+          image=base64.b64decode(get('repos/Usaidprogramz/Usaidprogramz/git/blobs/5f25fbc4740cd8b68582d9edf9f83900c4a367e2')['content'])
+          if hashlib.sha256(image).hexdigest()!='308fb8ad1c7aa6b3ff1048f3d8be4e85809edb2170b85e62bf6f22464a408ecf':
+              raise SystemExit('Wrong image')
+          def call(url,method,data=None):
+              parts=urlsplit(url)
+              if parts.scheme!='https' or not parts.hostname.endswith('.linkedin.com'):
+                  raise ValueError('Invalid upload host')
+              headers={'Authorization':'Bearer '+os.environ['LINKEDIN_ACCESS_TOKEN']}
+              if method=='PUT':
+                  headers['Content-Type']='image/png'
+              else:
+                  headers.update({'Content-Type':'application/json','X-Restli-Protocol-Version':'2.0.0','LinkedIn-Version':'202605'})
+              return build_opener(NoRedirect).open(Request(url,data=data,method=method,headers=headers),timeout=40)
+          reg={'registerUploadRequest':{'owner':author,'recipes':['urn:li:digitalmediaRecipe:feedshare-image'],'serviceRelationships':[{'relationshipType':'OWNER','identifier':'urn:li:userGeneratedContent'}],'supportedUploadMechanism':['SYNCHRONOUS_UPLOAD']}}
+          with call('https://api.linkedin.com/v2/assets?action=registerUpload','POST',json.dumps(reg).encode()) as r:
+              result=json.load(r)['value']
+          with call(result['uploadMechanism']['com.linkedin.digitalmedia.uploading.MediaUploadHttpRequest']['uploadUrl'],'PUT',image) as r:
+              if r.status not in (200,201): raise SystemExit('Upload unconfirmed')
+          caption="""What if your webcam could count your workout repetitions? 💪
+          
+          I built FitVision-AI, a computer vision prototype that uses Python, OpenCV and MediaPipe to track exercises in real time.
+
+          The application supports three exercises:
+
+          🔹 Bicep curls
+          🔹 Push-ups
+          🔹 Squats
+
+          By tracking body landmarks and joint angles, the application identifies exercise movements and counts completed repetitions.
+
+          One interesting challenge was handling incomplete movements and situations where body landmarks disappear from the camera frame. The prototype also supports local workout logging without uploading camera footage.
+
+          This project brings together my interests in artificial intelligence, computer vision and practical data analysis.
+
+          I'd love to hear your feedback. Which exercise should I add next?
+          
+          🔗 https://github.com/Usaidprogramz/FitVision-AI
+          
+          #ComputerVision #ArtificialIntelligence #Python"""
+          media={'status':'READY','media':result['asset'],'title':{'text':'FitVision-AI | Webcam rep tracking'},'description':{'text':'Illustration of a dumbbell curl with shoulder, elbow and wrist tracking points.'}}
+          payload={'author':author,'lifecycleState':'PUBLISHED','visibility':{'com.linkedin.ugc.MemberNetworkVisibility':'PUBLIC'},'specificContent':{'com.linkedin.ugc.ShareContent':{'shareCommentary':{'text':caption},'shareMediaCategory':'IMAGE','media':[media]}}}
+          state[key]={'status':'reserved','deleted':[]}
+          save(state)
+          urn=linkedin(payload)
+          if not re.fullmatch(r'urn:li:(share|ugcPost):[0-9]+',urn) or urn.split(':')[-1] in ids:
+              raise SystemExit('Check submission manually')
+          state[key].update(status='published',urn=urn)
+          save(state)
+          report('LinkedIn accepted https://www.linkedin.com/feed/update/'+urn+'/')
+          for num in ids:
+              with call('https://api.linkedin.com/rest/posts/urn%3Ali%3Ashare%3A'+num,'DELETE') as r:
+                  if r.status!=204: raise SystemExit('Deletion unconfirmed')
+              state[key]['deleted'].append(num)
+              save(state)
+              report('Delete accepted '+num)
