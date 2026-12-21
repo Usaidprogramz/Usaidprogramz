@@ -35,6 +35,7 @@ I removed the features that gave purchase frequency so much weight and reran K-m
 | Project | Overview |
 | --- | --- |
 | [Digit Review Classifier](https://github.com/Usaidprogramz/Data-Science-Projects/tree/main/Digit%20Review%20Classifier) | Part of Data Science Projects |
+| [Retail Demand Forecasting](https://github.com/Usaidprogramz/Data-Science-Projects/tree/main/Retail%20Demand%20Forecasting) | Part of Data Science Projects |
 | [Parking Manager](https://github.com/Usaidprogramz/my_projects/tree/master/Car%20Praking) | C++ parking records and fee calculations for cars, bikes and buses. |
 | [Management Suite](https://github.com/Usaidprogramz/my_projects/tree/master/OOPS_PROJECT) | C++ console tools for student grades, bank accounts and library loans. |
 
