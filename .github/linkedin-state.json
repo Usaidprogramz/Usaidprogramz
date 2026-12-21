@@ -1,7 +1,9 @@
 {
   "enabled": true,
   "fitvision_dec21": {
-    "deleted": [],
+    "deleted": [
+      "7540797067909083136"
+    ],
     "status": "published",
     "urn": "urn:li:share:7540805905274273793"
   },
