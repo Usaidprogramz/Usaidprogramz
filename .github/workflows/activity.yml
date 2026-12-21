@@ -8,12 +8,15 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+concurrency: profile-charts
 jobs:
   chart:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - run: python3 scripts/activity.py
       - run: python3 scripts/languages.py
         env:
