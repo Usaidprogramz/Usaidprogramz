@@ -1,5 +1,9 @@
 {
   "enabled": true,
+  "fitvision_dec21": {
+    "deleted": [],
+    "status": "reserved"
+  },
   "member": "ccaa15e7e26b4f1fb8b0611d902eef7d531ccf498f735dea82f496635fb9723e",
   "projects": {
     "108063c8c869105d3646ef4dbd1059b759ff2f073a35792e3c7295af2d55959b": "published",
