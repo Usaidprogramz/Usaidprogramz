@@ -1,4 +1,6 @@
 """Publish new public projects to the explicitly activated LinkedIn member only."""
+from datetime import datetime
+from zoneinfo import ZoneInfo
 import base64
 import hashlib
 import json
@@ -96,7 +98,7 @@ def safe(text):
         return ''
     return text.rstrip('.')+'.'
 
-def draft(item):
+def draft(item, day=None):
     r,folder,url,root=item
     fresh=get(root)
     if hidden(fresh) or fresh['id']!=r['id'] or fresh['full_name']!=OWNER+'/'+r['name'] or not fresh['size']:
@@ -114,6 +116,8 @@ def draft(item):
     def read(f):
         return base64.b64decode(get(root+'/git/blobs/'+f['sha'])['content']).decode('utf8','replace')
     doc=read(readme)
+    if day and '<!-- linkedin-date: '+day+' -->' not in doc:
+        return
     purpose=safe(fresh.get('description') or '') if not folder else ''
     if not purpose:
         purpose=next((safe(line) for line in doc.splitlines() if re.match(r'^[A-Za-z]',line) and safe(line)), '')
@@ -198,7 +202,13 @@ def publish(state,key,subject,text,fingerprint,image,alt):
     save(state)
     report('LinkedIn accepted the post.' + (' https://www.linkedin.com/feed/update/'+identifier+'/' if re.fullmatch(r'urn:li:(share|ugcPost):[0-9]+',identifier) else ''))
 
-def main():
+def available_day(state, now):
+    local=now.astimezone(ZoneInfo('Asia/Karachi'))
+    day=local.date().isoformat()
+    if local.weekday() in (0,2,4,5) and 10 <= local.hour < 23 and day not in state.get('posting_days',{}):
+        return day
+
+def main(now=None):
     mode=os.environ.get('MODE','preview')
     state=json.loads(STATE.read_text()) if STATE.exists() else {'enabled':False,'projects':{},'sources':[]}
     if mode=='pause':
@@ -210,6 +220,12 @@ def main():
     if mode=='scheduled' and not state['enabled']:
         report('Inactive. Run preview and then activate.')
         return
+    day=None
+    if mode=='scheduled' and now is not None:
+        day=available_day(state,now)
+        if not day:
+            report('Outside the posting window or already reserved today.')
+            return
     items=inventory()
     if mode=='preview':
         if os.getenv('LINKEDIN_ACCESS_TOKEN'):
@@ -235,18 +251,29 @@ def main():
         return
     if mode!='scheduled':
         raise ValueError('Invalid mode')
+    # Prefer today's editorial project. Allow queued projects as a fallback from 15:00.
+    fallback=day and now.astimezone(ZoneInfo('Asia/Karachi')).hour>=15
+    for target in ([day,None] if fallback else [day]):
+        if publish_one(state,items,day,target):
+            return
+    report('No eligible new projects.')
+
+def publish_one(state,items,day,target):
     for key,item in items.items():
         if key in state['projects'] or hidden(item[0]):
             continue
-        result=draft(item)
+        result=draft(item,target) if target else draft(item)
         if not result or result[1] in state['sources']:
             continue
         subject=member()
         if digest(subject)!=state['member']:
             raise RuntimeError('LinkedIn identity changed')
+        # Saved atomically with the existing pre-POST project reservation.
+        if day:
+            state.setdefault('posting_days',{})[day]=key
         publish(state,key,subject,*result)
-        return
-    report('No eligible new projects.')
+        return True
+    return False
 
 if __name__=='__main__':
-    main()
+    main(datetime.now(ZoneInfo('Asia/Karachi')))
