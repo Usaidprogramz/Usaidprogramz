@@ -11,13 +11,14 @@
   "image_posts": {
     "14979be36d72e4a0a94feb92ade3a0db3055165a35a55ef0dbe279c9dfc9415b": {
       "asset": "urn:li:digitalmediaAsset:D4D22AQH-bZNnwVATow",
-      "png_sha256": "711169cdd5c0e12c33a4bfb9cc8ed8aac408d65f0c289932f34fe2eb3525814b"
+      "png_sha256": "711169cdd5c0e12c33a4bfb9cc8ed8aac408d65f0c289932f34fe2eb3525814b",
+      "urn": "urn:li:share:7541069637057359872"
     }
   },
   "member": "ccaa15e7e26b4f1fb8b0611d902eef7d531ccf498f735dea82f496635fb9723e",
   "projects": {
     "108063c8c869105d3646ef4dbd1059b759ff2f073a35792e3c7295af2d55959b": "published",
-    "14979be36d72e4a0a94feb92ade3a0db3055165a35a55ef0dbe279c9dfc9415b": "reserved",
+    "14979be36d72e4a0a94feb92ade3a0db3055165a35a55ef0dbe279c9dfc9415b": "published",
     "724dfe1a4754e28a4e83cbcfd6c7ea5ae9cc4bb9244635b6e4796587280895c7": "published",
     "a4939d7bc60e38dfbd8e3857381711d263c72a8a8538ed2def41a04ff994edf7": "published"
   },
