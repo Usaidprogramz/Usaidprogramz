@@ -21,7 +21,8 @@
     },
     "a2bec216f2b80eec916c3d940f2828aefc1d77c71306cf53a076ead34a1a59a5": {
       "asset": "urn:li:digitalmediaAsset:D4D22AQE0bLpgrdROwg",
-      "png_sha256": "becb237b97e1fa0b16e1fd3f79ae02b475a3746cb80e109ce559fbf1c063e75d"
+      "png_sha256": "becb237b97e1fa0b16e1fd3f79ae02b475a3746cb80e109ce559fbf1c063e75d",
+      "urn": "urn:li:share:7542137572282540032"
     }
   },
   "member": "ccaa15e7e26b4f1fb8b0611d902eef7d531ccf498f735dea82f496635fb9723e",
@@ -34,7 +35,7 @@
     "14979be36d72e4a0a94feb92ade3a0db3055165a35a55ef0dbe279c9dfc9415b": "published",
     "18d2fc0f61972815e5dd88f32a2b9bc5dacfa674e2fb5c8aea962e5cc997a2cf": "published",
     "724dfe1a4754e28a4e83cbcfd6c7ea5ae9cc4bb9244635b6e4796587280895c7": "published",
-    "a2bec216f2b80eec916c3d940f2828aefc1d77c71306cf53a076ead34a1a59a5": "reserved",
+    "a2bec216f2b80eec916c3d940f2828aefc1d77c71306cf53a076ead34a1a59a5": "published",
     "a4939d7bc60e38dfbd8e3857381711d263c72a8a8538ed2def41a04ff994edf7": "published"
   },
   "sources": [
