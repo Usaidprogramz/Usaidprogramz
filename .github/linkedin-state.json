@@ -23,12 +23,17 @@
       "asset": "urn:li:digitalmediaAsset:D4D22AQE0bLpgrdROwg",
       "png_sha256": "becb237b97e1fa0b16e1fd3f79ae02b475a3746cb80e109ce559fbf1c063e75d",
       "urn": "urn:li:share:7542137572282540032"
+    },
+    "f7e41aea66f43ed56fd7d7cba560efe636cb3679907b32428f258d98047206e2": {
+      "asset": "urn:li:digitalmediaAsset:D4D22AQF15opTwQsnCQ",
+      "png_sha256": "22d2ca3c4bdfb5e0515188a994cd01313cce0c5a3e1550c1d3c138553587c7d8"
     }
   },
   "member": "ccaa15e7e26b4f1fb8b0611d902eef7d531ccf498f735dea82f496635fb9723e",
   "posting_days": {
     "2026-12-23": "18d2fc0f61972815e5dd88f32a2b9bc5dacfa674e2fb5c8aea962e5cc997a2cf",
-    "2026-12-25": "a2bec216f2b80eec916c3d940f2828aefc1d77c71306cf53a076ead34a1a59a5"
+    "2026-12-25": "a2bec216f2b80eec916c3d940f2828aefc1d77c71306cf53a076ead34a1a59a5",
+    "2026-12-26": "f7e41aea66f43ed56fd7d7cba560efe636cb3679907b32428f258d98047206e2"
   },
   "projects": {
     "108063c8c869105d3646ef4dbd1059b759ff2f073a35792e3c7295af2d55959b": "published",
@@ -36,7 +41,8 @@
     "18d2fc0f61972815e5dd88f32a2b9bc5dacfa674e2fb5c8aea962e5cc997a2cf": "published",
     "724dfe1a4754e28a4e83cbcfd6c7ea5ae9cc4bb9244635b6e4796587280895c7": "published",
     "a2bec216f2b80eec916c3d940f2828aefc1d77c71306cf53a076ead34a1a59a5": "published",
-    "a4939d7bc60e38dfbd8e3857381711d263c72a8a8538ed2def41a04ff994edf7": "published"
+    "a4939d7bc60e38dfbd8e3857381711d263c72a8a8538ed2def41a04ff994edf7": "published",
+    "f7e41aea66f43ed56fd7d7cba560efe636cb3679907b32428f258d98047206e2": "reserved"
   },
   "sources": [
     "050363c61936a790f784b4564a6b900e4994eb4672e6fc66404dccde3e4241b4",
@@ -44,6 +50,7 @@
     "3779597b4e4037c8241e8b793994aa91a0bf4f627866a25ffdfc8738c1bdb055",
     "60e169105f8dddcc00e1f1d62bfa22125241072d85f0c50b61c9eb1ef85a5ae9",
     "98ce6de029a9c89fa9dbc03d6cea47a4e0462e18bbb12eb70d82704289cfeb0c",
-    "ae882d6b18eb853cf5ee3ea66d34317e9ebf4828c8dd377e13c7f9b270deb02a"
+    "ae882d6b18eb853cf5ee3ea66d34317e9ebf4828c8dd377e13c7f9b270deb02a",
+    "a159f1ee02e57a2f211dc414ffed3f08f77255f1648358f0d5bbd317f9e94abf"
   ]
 }
