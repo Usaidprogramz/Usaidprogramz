@@ -1,8 +1,8 @@
 """Refresh only the project directory in the profile README."""
 from pathlib import Path
 from urllib.parse import quote
+import ast
 import base64
-from urllib.error import HTTPError
 import html
 import re
 from languages import get
@@ -42,17 +42,78 @@ def clean(value):
     text = text[:137].rstrip() + '…' if len(text) > 140 else text
     return re.sub(r'([\\|`*_\[\]~])', r'\\\1', html.escape(text, quote=False))
 
-def overview(fetch, name, folder):
+
+LANGUAGES = {
+    '.py': 'Python', '.ipynb': 'Jupyter', '.sql': 'SQL', '.r': 'R',
+    '.cpp': 'C++', '.c': 'C', '.java': 'Java', '.js': 'JavaScript',
+    '.ts': 'TypeScript', '.tsx': 'TypeScript', '.html': 'HTML', '.css': 'CSS',
+    '.php': 'PHP', '.cs': 'C#', '.pbix': 'Power BI', '.xlsx': 'Excel',
+    '.twbx': 'Tableau', '.go': 'Go', '.rs': 'Rust', '.dart': 'Dart',
+}
+PACKAGES = {
+    'numpy': 'NumPy', 'pandas': 'pandas', 'scipy': 'SciPy',
+    'sklearn': 'scikit-learn', 'scikit-learn': 'scikit-learn',
+    'sqlite3': 'SQLite', 'matplotlib': 'Matplotlib', 'seaborn': 'Seaborn',
+    'plotly': 'Plotly', 'tensorflow': 'TensorFlow', 'torch': 'PyTorch',
+    'streamlit': 'Streamlit', 'cv2': 'OpenCV', 'opencv-python': 'OpenCV',
+    'xgboost': 'XGBoost', 'flask': 'Flask', 'fastapi': 'FastAPI',
+}
+
+def read_file(fetch, path):
+    file = fetch(path)
+    return base64.b64decode(file.get('content', '')).decode('utf-8', errors='replace')
+
+def project_details(fetch, name, folder):
+    root = f'repos/{OWNER}/{name}/contents/{quote(folder, safe="")}'
+    files = [f for f in fetch(root) if f['type'] == 'file']
+    tech = set()
+    dependencies = set()
+    body = ''
+    for item in files:
+        filename = item['name'].lower()
+        suffix = Path(filename).suffix
+        if suffix in LANGUAGES:
+            tech.add(LANGUAGES[suffix])
+        path = root + '/' + quote(item['name'], safe='')
+        if filename == 'readme.md':
+            body = read_file(fetch, path)
+            tags = re.search(r'<!--\s*portfolio-tech:\s*(.*?)\s*-->', body, re.I)
+            if tags:
+                tech.update(t.strip() for t in tags[1].split(',') if t.strip())
+        elif filename == 'requirements.txt':
+            for line in read_file(fetch, path).splitlines():
+                package = re.match(r'[\w.-]+', line.strip())
+                if package and package[0].lower() in PACKAGES:
+                    dependencies.add(PACKAGES[package[0].lower()])
+        elif suffix == '.py' and not filename.startswith('test_') and item['size'] < 500000:
+            source = read_file(fetch, path)
+            try:
+                tree = ast.parse(source)
+            except SyntaxError:
+                continue
+            for node in ast.walk(tree):
+                if isinstance(node, ast.Import):
+                    modules = [alias.name for alias in node.names]
+                elif isinstance(node, ast.ImportFrom) and node.module:
+                    modules = [node.module]
+                else:
+                    continue
+                for module in modules:
+                    package = module.split('.')[0]
+                    if package in PACKAGES:
+                        tech.add(PACKAGES[package])
+            if '<svg' in source:
+                tech.add('SVG')
+    # Use dependencies as a fallback for notebooks and projects without detected libraries.
+    if not tech.intersection(PACKAGES.values()):
+        tech.update(dependencies)
+    order = list(dict.fromkeys([*LANGUAGES.values(), *PACKAGES.values()]))
+    labels = [t for t in order if t in tech] + sorted(tech.difference(order))
+    return body, ', '.join(labels) or '—'
+
+def overview(body, folder):
     if folder in OVERVIEWS:
         return OVERVIEWS[folder]
-    # For new projects use the opening prose, skipping headings and metadata.
-    try:
-        file = fetch(f'repos/{OWNER}/{name}/contents/{quote(folder, safe="")}/README.md')
-    except HTTPError as exc:
-        if exc.code != 404:
-            raise
-        return f'Explore the {folder} analysis.'
-    body = base64.b64decode(file.get('content', '')).decode('utf-8', errors='replace')
     body = re.sub(r'<!--.*?-->|^\x60{3}.*?^\x60{3}', '', body, flags=re.S | re.M)
     for paragraph in re.split(r'\n\s*\n', body):
         lines = [line.strip() for line in paragraph.splitlines()
@@ -84,7 +145,9 @@ def directory(fetch=get):
         url = f'https://github.com/{OWNER}/{name}'
         if rid not in COLLECTIONS:
             desc = r.get('description') or r.get('language') or 'View project files on GitHub.'
-            rows.append((r['name'], url, desc))
+            languages = fetch(f'repos/{OWNER}/{name}/languages')
+            tech = ', '.join(list(languages)[:5]) or r.get('language') or '—'
+            rows.append((r['name'], url, desc, tech))
             continue
         root = fetch(f'repos/{OWNER}/{name}/contents')
         if not isinstance(root, list) or len(root) >= 1000:
@@ -94,19 +157,20 @@ def directory(fetch=get):
             if item['type'] != 'dir' or SUPPORT.fullmatch(folder) or folder in COLLECTIONS[rid]:
                 continue
             link = url + '/tree/' + quote(r['default_branch']) + '/' + quote(folder, safe='')
+            body, tech = project_details(fetch, name, folder)
             if rid == 820869530 and folder in LABELS:
                 title, desc = LABELS[folder]
-                classic.append((title, link, desc))
+                classic.append((title, link, desc, tech))
             elif rid == DATA_SCIENCE:
-                folders.append((folder, link, overview(fetch, name, folder)))
+                folders.append((folder, link, overview(body, folder), tech))
             else:
-                folders.append((folder, link, 'Part of ' + r['name'].replace('-', ' ').replace('_', ' ')))
+                folders.append((folder, link, 'Part of ' + r['name'].replace('-', ' ').replace('_', ' '), tech))
     projects = rows + folders + classic
     if not projects:
         return ''
-    lines = ['## Project directory', '', '| Project | Overview |', '| --- | --- |']
-    for title, url, desc in projects:
-        lines.append(f'| [{clean(title)}]({url}) | {clean(desc)} |')
+    lines = ['## Project directory', '', '| Project | Overview | Technologies Used |', '| --- | --- | --- |']
+    for title, url, desc, tech in projects:
+        lines.append(f'| [{clean(title)}]({url}) | {clean(desc)} | {clean(tech)} |')
     return '\n'.join(lines)
 
 def update(source, block):
