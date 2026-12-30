@@ -34,15 +34,15 @@ I removed the features that gave purchase frequency so much weight and reran K-m
 
 | Project | Overview |
 | --- | --- |
-| [Bike Share Rebalancing](https://github.com/Usaidprogramz/Data-Science-Projects/tree/main/Bike%20Share%20Rebalancing) | Part of Data Science Projects |
-| [Checkout Experiment Audit](https://github.com/Usaidprogramz/Data-Science-Projects/tree/main/Checkout%20Experiment%20Audit) | Part of Data Science Projects |
-| [Depot Charging Peaks](https://github.com/Usaidprogramz/Data-Science-Projects/tree/main/Depot%20Charging%20Peaks) | Part of Data Science Projects |
-| [Digit Review Classifier](https://github.com/Usaidprogramz/Data-Science-Projects/tree/main/Digit%20Review%20Classifier) | Part of Data Science Projects |
-| [Motor Fault Validation](https://github.com/Usaidprogramz/Data-Science-Projects/tree/main/Motor%20Fault%20Validation) | Part of Data Science Projects |
-| [Network Downtime Audit](https://github.com/Usaidprogramz/Data-Science-Projects/tree/main/Network%20Downtime%20Audit) | Part of Data Science Projects |
-| [Penguin Mass Estimates](https://github.com/Usaidprogramz/Data-Science-Projects/tree/main/Penguin%20Mass%20Estimates) | Part of Data Science Projects |
-| [Phone Repair Wait Times](https://github.com/Usaidprogramz/Data-Science-Projects/tree/main/Phone%20Repair%20Wait%20Times) | Part of Data Science Projects |
-| [Retail Demand Forecasting](https://github.com/Usaidprogramz/Data-Science-Projects/tree/main/Retail%20Demand%20Forecasting) | Part of Data Science Projects |
+| [Bike Share Rebalancing](https://github.com/Usaidprogramz/Data-Science-Projects/tree/main/Bike%20Share%20Rebalancing) | Distributed 16 bikes by demand, serving 267 more requests than an even split over 90 simulated mornings. |
+| [Checkout Experiment Audit](https://github.com/Usaidprogramz/Data-Science-Projects/tree/main/Checkout%20Experiment%20Audit) | Showed how early stopping raised false wins from 5% to 19% in 100,000 simulated A/B tests. |
+| [Depot Charging Peaks](https://github.com/Usaidprogramz/Data-Science-Projects/tree/main/Depot%20Charging%20Peaks) | Detected 64 of 67 simulated EV charging peaks with a calibrated half-hour alert. |
+| [Digit Review Classifier](https://github.com/Usaidprogramz/Data-Science-Projects/tree/main/Digit%20Review%20Classifier) | Caught 7 of 10 classification errors by reviewing the 45 least confident digit predictions. |
+| [Motor Fault Validation](https://github.com/Usaidprogramz/Data-Science-Projects/tree/main/Motor%20Fault%20Validation) | Measured a drop in balanced accuracy from 98.7% to 66.3% on previously unseen simulated motors. |
+| [Network Downtime Audit](https://github.com/Usaidprogramz/Data-Science-Projects/tree/main/Network%20Downtime%20Audit) | Merged overlapping outages in SQL and reported monitoring coverage separately from uptime. |
+| [Penguin Mass Estimates](https://github.com/Usaidprogramz/Data-Science-Projects/tree/main/Penguin%20Mass%20Estimates) | Reduced mean absolute error from 326 g to 297 g by adding species to a flipper-length model. |
+| [Phone Repair Wait Times](https://github.com/Usaidprogramz/Data-Science-Projects/tree/main/Phone%20Repair%20Wait%20Times) | Used Kaplan–Meier estimates to include open tickets when predicting seven-day repair completion. |
+| [Retail Demand Forecasting](https://github.com/Usaidprogramz/Data-Science-Projects/tree/main/Retail%20Demand%20Forecasting) | Compared last week’s orders with a four-week average before and after a simulated demand surge. |
 | [Parking Manager](https://github.com/Usaidprogramz/my_projects/tree/master/Car%20Praking) | C++ parking records and fee calculations for cars, bikes and buses. |
 | [Management Suite](https://github.com/Usaidprogramz/my_projects/tree/master/OOPS_PROJECT) | C++ console tools for student grades, bank accounts and library loans. |
 
