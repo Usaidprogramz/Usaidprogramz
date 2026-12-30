@@ -36,7 +36,8 @@
     },
     "f95e08c837eba3f109cfddbe23fd17dd467dc72d9053c6328b17a7b7b6ff6030": {
       "asset": "urn:li:digitalmediaAsset:D4D22AQHRkKgTLu1jHg",
-      "png_sha256": "d4de52bba5d45abe940159a368d2147246459420b28a02fb53676c384a57d6db"
+      "png_sha256": "d4de52bba5d45abe940159a368d2147246459420b28a02fb53676c384a57d6db",
+      "urn": "urn:li:share:7543943556915433472"
     }
   },
   "member": "ccaa15e7e26b4f1fb8b0611d902eef7d531ccf498f735dea82f496635fb9723e",
@@ -56,7 +57,7 @@
     "a2bec216f2b80eec916c3d940f2828aefc1d77c71306cf53a076ead34a1a59a5": "published",
     "a4939d7bc60e38dfbd8e3857381711d263c72a8a8538ed2def41a04ff994edf7": "published",
     "f7e41aea66f43ed56fd7d7cba560efe636cb3679907b32428f258d98047206e2": "published",
-    "f95e08c837eba3f109cfddbe23fd17dd467dc72d9053c6328b17a7b7b6ff6030": "reserved"
+    "f95e08c837eba3f109cfddbe23fd17dd467dc72d9053c6328b17a7b7b6ff6030": "published"
   },
   "sources": [
     "050363c61936a790f784b4564a6b900e4994eb4672e6fc66404dccde3e4241b4",
