@@ -34,6 +34,7 @@ I removed the features that gave purchase frequency so much weight and reran K-m
 
 | Project | Overview | Technologies Used |
 | --- | --- | --- |
+| [Airline Route Mix](https://github.com/Usaidprogramz/Data-Science-Projects/tree/main/Airline%20Route%20Mix) | Across 6,565 simulated flights, airline A trailed B by 6.26 percentage points on punctuality. Weighting both airlines by the same route m… | Python, NumPy, Matplotlib |
 | [Bike Share Rebalancing](https://github.com/Usaidprogramz/Data-Science-Projects/tree/main/Bike%20Share%20Rebalancing) | Distributed 16 bikes by demand, serving 267 more requests than an even split over 90 simulated mornings. | Python, NumPy, Matplotlib |
 | [Checkout Experiment Audit](https://github.com/Usaidprogramz/Data-Science-Projects/tree/main/Checkout%20Experiment%20Audit) | Showed how early stopping raised false wins from 5% to 19% in 100,000 simulated A/B tests. | Python, NumPy, Matplotlib |
 | [Cold Storage Sensor Drift](https://github.com/Usaidprogramz/Data-Science-Projects/tree/main/Cold%20Storage%20Sensor%20Drift) | In a cold storage simulation, a cumulative sum (CUSUM) alarm detected sensor drift in a median of 125 minutes, compared with 240 minutes… | Python, NumPy, Matplotlib |
